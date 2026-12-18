@@ -60,7 +60,7 @@ header {
     text-shadow: 2px 3px 6px #38251c;
     white-space: nowrap;
     pointer-events: none;
-    z-index: 5;
+    z-index: 50;
     
 }
 
@@ -386,8 +386,8 @@ button:disabled {
 
 #musicBtn {
     position: fixed;
-    top: 20px;
-    right: 80px;
+    top: 2%;
+    right: 8%;
 
     width: 45px;
     height: 45px;
@@ -406,4 +406,37 @@ button:disabled {
 #musicBtn:hover {
     transform: scale(1.1);
     box-shadow: 0 0 15px #ffe4a0;
+}
+
+
+/* 手機版：只縮小提示文字，維持原本滑鼠移入才顯示 */
+@media screen and (max-width: 768px) {
+    .object span {
+        font-size: clamp(9px, 2.5vw, 13px);
+        padding: 4px 7px;
+    }
+
+    .aa span {
+        font-size: clamp(8px, 2.2vw, 11px);
+        padding: 4px 6px;
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+    header h1 {
+        font-size: clamp(16px, 5vw, 30px);
+        letter-spacing: 2px;
+    }
+
+    header p {
+        font-size: clamp(9px, 2.5vw, 14px);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #musicBtn {
+        top: 10px;
+        right: 10px;
+    }
 }
