@@ -382,3 +382,28 @@ button:disabled {
 [hidden] {
     display: none !important;
 }
+/* 背景音樂開關 */
+
+#musicBtn {
+    position: fixed;
+    top: 20px;
+    right: 80px;
+
+    width: 45px;
+    height: 45px;
+
+    background: #fff1d9;
+    border: 2px solid #b88e5c;
+    border-radius: 50%;
+
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 100;
+
+    transition: 0.3s;
+}
+
+#musicBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ffe4a0;
+}

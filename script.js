@@ -250,3 +250,40 @@ async function connectDatabase() {
 }
 
 connectDatabase()
+/* ==========================
+   聖誕背景音樂
+   ========================== */
+
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+// 音量設定
+bgMusic.volume = 0.3;
+
+// 第一次點擊網頁時播放音樂
+document.addEventListener('click', () => {
+    bgMusic.play().catch(console.error);
+}, { once: true });
+
+// 音樂開關
+musicBtn.addEventListener('click', (event) => {
+
+    event.stopPropagation();
+
+    if (bgMusic.paused) {
+        bgMusic.play().catch(console.error);
+    } else {
+        bgMusic.pause();
+    }
+});
+
+// 更新按鈕圖示
+bgMusic.addEventListener('play', () => {
+    musicBtn.textContent = '🔊';
+    
+});
+
+bgMusic.addEventListener('pause', () => {
+    musicBtn.textContent = '🔇';
+});
+bgMusic.loop = true;
