@@ -25,7 +25,7 @@ const messageInput = document.getElementById('message')
 
 let senderToken = localStorage.getItem('sender_token')
 let hasSent = localStorage.getItem('christmas_sent') === 'true'
-let currentCard = localStorage.getItem('christmas_received') || ''
+let currentCard =  '';
 let isBusy = false
 
 // 更新畫面
@@ -173,10 +173,6 @@ drawBtn.addEventListener('click', async () => {
         return
     }
 
-    if (currentCard) {
-        showCard()
-        return
-    }
 
     if (!supabase || !senderToken) {
         alert('資料庫尚未完成初始化！')
@@ -206,11 +202,6 @@ drawBtn.addEventListener('click', async () => {
         }
 
         currentCard = card.message
-
-        localStorage.setItem(
-            'christmas_received',
-            currentCard
-        )
 
         showCard()
 
