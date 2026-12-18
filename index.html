@@ -1,0 +1,157 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>聖誕卡片交換所</title>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+    @font-face {
+        font-family: "Christmas";
+        src: url("fonts/Christmas.ttf") format("truetype");
+        font-display: swap;
+    }
+
+    body, input, textarea, button, dialog {
+        font-family: "Christmas", "Microsoft JhengHei", sans-serif;
+    }
+</style>
+</head>
+
+<body>
+
+    <main class="scene">
+
+        <!-- 小屋背景 -->
+        <img class="layer"
+             src="images/home.png"
+             alt="聖誕小屋">
+
+        <!-- 聖誕樹 -->
+    <button id="drawBtn" class="object" type="button">
+        <img src="images/tree.png" alt="聖誕樹">
+        <span>抽取聖誕卡片</span>
+    </button>
+
+        <!-- 桌面容器 -->
+    <button id="writeBtn" class="object" type="button">
+        <img src="images/wen.png" alt="桌面容器">
+        <span>寫下一份祝福</span>
+    </button>
+
+    <button id="a" class="aa" type="button">
+        <img src="images/IMG_5281.PNG" alt="花圈">
+        <span>我是花圈</span>
+    </button>
+
+    <button id="b" class="aa" type="button">
+        <img src="images/IMG_5282.PNG" alt="時鐘">
+        <span>我是時鐘</span>
+    </button>
+
+    <button id="c" class="aa" type="button">
+        <img src="images/IMG_5283.PNG" alt="圍巾">
+        <span>我是圍巾</span>
+    </button>
+
+    <button id="d" class="aa" type="button">
+        <img src="images/IMG_5284.PNG" alt="蠟燭">
+        <span>我是蠟燭</span>
+    </button>
+
+        <!-- 標題 -->
+        <header>
+            <h1>聖誕卡片交換所</h1>
+
+            <p id="status">
+                點擊桌上的容器，寫下一份祝福
+            </p>
+        </header>
+
+        <!-- 點擊桌面容器寫卡片 -->
+        <button id="writeBtn"
+                class="hotspot"
+                type="button"
+                aria-label="寫卡片">
+        </button>
+
+        <!-- 點擊聖誕樹抽卡 -->
+        <button id="drawBtn"
+                class="hotspot"
+                type="button"
+                aria-label="抽取卡片">
+        </button>
+
+        <!-- 掛在樹上的卡片 -->
+        <div id="ornament" hidden>
+            ✉
+        </div>
+
+    </main>
+
+    <!-- 寫卡片視窗 -->
+
+    <dialog id="writeDialog">
+
+        <form id="writeForm">
+
+            <h2>寫下一份祝福</h2>
+
+            <label for="name">暱稱</label>
+
+            <input type="text"
+                   id="name"
+                   placeholder="請輸入你的暱稱"
+                   maxlength="30"
+                   required>
+
+            <label for="message">卡片內容</label>
+
+            <textarea id="message"
+                      placeholder="寫下一段溫暖的話..."
+                      maxlength="500"
+                      rows="5"
+                      required></textarea>
+
+            <button type="submit" id="sendBtn">
+                送出卡片
+            </button>
+
+            <button type="button"
+                    onclick="document.getElementById('writeDialog').close()">
+                返回
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <!-- 抽卡結果視窗 -->
+
+    <dialog id="resultDialog">
+
+        <h2>你收到的卡片</h2>
+
+        <button id="flipBtn" type="button" style="font-family: Christmas;">
+            ✉ 點擊翻開卡片
+        </button>
+
+        <p id="receivedCard" hidden></p>
+
+        <button type="button"
+                onclick="document.getElementById('resultDialog').close()">
+            返回小屋
+        </button>
+
+    </dialog>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

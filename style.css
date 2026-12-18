@@ -1,0 +1,383 @@
+
+@font-face {
+    font-family: "Christmas";
+    src: url("fonts/Christmas.ttf") format("truetype");
+    font-display: swap;
+}
+/* 基礎設定 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #302821;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Christmas", "Microsoft JhengHei", sans-serif;
+}
+
+/* 聖誕小屋場景 */
+
+.scene {
+    position: relative;
+    width: min(100vw, 177.78vh);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+/* 圖片疊合 */
+
+.layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+}
+
+.a{
+    width: 200px;
+    height: auto;
+}
+
+/* 網頁標題 */
+
+header {
+    position: absolute;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #fff0d5;
+    text-shadow: 2px 3px 6px #38251c;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 5;
+    
+}
+
+header h1 {
+    font-size: clamp(30px, 3vw, 48px);
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+    
+}
+
+header p {
+    font-size: clamp(12px, 1.2vw, 20px);
+}
+
+/* 獨立互動物件 */
+
+.object {
+    position: absolute;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.aa {
+    position: absolute;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* 物件圖片 */
+
+.object img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: 0.3s;
+}
+
+.aa img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: 0.3s;
+}
+
+/* 聖誕樹位置 */
+
+#drawBtn {
+    left: 0%;
+    bottom: 0%;
+    width: 40%;
+}
+
+/* 桌面容器位置 */
+
+#writeBtn {
+    left: 45%;
+    top: 70%;
+    width: 12%;
+}
+
+#a {
+    left: 45%;
+    top: 20%;
+    width: 12%;
+}
+
+#b {
+    right: 14%;
+    top: 30%;
+    width: 5%;
+}
+
+#c {
+    right: 5%;
+    top: 53%;
+    width: 8%;
+}
+
+#d {
+    right: 36%;
+    bottom:18%;
+    width: 2.5%;
+}
+
+/* 滑鼠移入：放大及發光 */
+
+.object:hover img,
+.object:focus-visible img {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px #ffe4a0);
+}
+
+.aa:hover img,
+.aa:focus-visible img {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px #ffe4a0);
+}
+
+/* 提示文字 */
+
+.object span {
+    position: absolute;
+    left: 50%;
+    bottom: 105%;
+    transform: translateX(-50%);
+
+    background: #fff1d9;
+    color: #654735;
+    padding: 8px 18px;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 18px;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.aa span {
+    position: absolute;
+    left: 50%;
+    bottom: 105%;
+    transform: translateX(-50%);
+
+    color: #d1c2b8;
+    padding: 8px 18px;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 16px;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* 滑鼠移入才顯示文字 */
+
+.object:hover span,
+.object:focus-visible span {
+    opacity: 1;
+}
+
+.aa:hover span,
+.aa:focus-visible span {
+    opacity: 1;
+}
+
+/* 掛在聖誕樹上的卡片 */
+
+#ornament {
+    position: absolute;
+    top: 43%;
+    left: 13%;
+    width: 4%;
+    aspect-ratio: 4 / 5;
+
+    display: grid;
+    place-items: center;
+
+    background: #fff1d9;
+    color: #a94e3c;
+    border: 2px solid #cfa66c;
+    border-radius: 4px;
+    font-size: clamp(16px, 2vw, 35px);
+    box-shadow: 2px 4px 8px #0004;
+
+    z-index: 20;
+    pointer-events: none;
+    transform-origin: top center;
+    animation: swing 3s ease-in-out infinite;
+}
+
+/* 卡片搖擺動畫 */
+
+@keyframes swing {
+    0%, 100% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+/* 彈出視窗 */
+
+dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(420px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+
+    background: #f8ead5;
+    color: #604535;
+    border: 4px solid #b88e5c;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px #0006;
+}
+
+dialog::backdrop {
+    background: rgba(25, 18, 12, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+dialog h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #914b39;
+}
+
+dialog label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: bold;
+}
+
+/* 暱稱與卡片輸入框 */
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c8ac8c;
+    border-radius: 10px;
+    background: #fffaf0;
+    color: #604535;
+    font-family: "Christmas", sans-serif;
+    font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #b88e5c;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* 視窗按鈕 */
+
+dialog button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #9b4939;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+dialog button:hover {
+    background: #79372c;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 抽到的卡片 */
+
+#flipBtn {
+    min-height: 180px;
+    background: #65734a;
+    border: 5px double #e2c48c;
+    font-size: 22px;
+    font-family: "Christmas", sans-serif;
+}
+
+#receivedCard {
+    min-height: 180px;
+    padding: 25px;
+    background: #fffaf0;
+    border-radius: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    animation: flipCard 0.7s ease;
+}
+
+/* 翻牌動畫 */
+
+@keyframes flipCard {
+    from {
+        transform: rotateY(90deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+/* 隱藏元件 */
+
+[hidden] {
+    display: none !important;
+}
