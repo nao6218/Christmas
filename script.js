@@ -30,15 +30,25 @@ let isBusy = false
 
 // 更新畫面
 
-function updateScene() {
-    ornament.hidden = !hasSent
+ function updateScene() {
+
+    ornament.hidden = !hasSent;
 
     if (currentCard) {
-        statusText.textContent = '你已收到一份聖誕祝福！'
+
+        statusText.textContent =
+            '已收到聖誕祝福，也可以繼續寫卡片！';
+
     } else if (hasSent) {
-        statusText.textContent = '卡片已掛上聖誕樹，點擊聖誕樹抽卡！'
+
+        statusText.textContent =
+            '卡片已送出！可繼續寫卡片或點擊聖誕樹抽卡';
+
     } else {
-        statusText.textContent = '點擊桌上的容器，寫下一份祝福'
+
+        statusText.textContent =
+            '點擊桌上的容器，寫下一份祝福';
+
     }
 }
 
@@ -49,22 +59,17 @@ updateScene()
 // 測試寫卡片介面
 
 writeBtn.addEventListener('click', () => {
-    if (isBusy) return
+    if (isBusy) return;
 
-    if (hasSent) {
-        alert('你的卡片已經送出囉！')
-        return
-    }
-
-    writeDialog.showModal()
-})// 送出卡片.
+    writeDialog.showModal();
+});// 送出卡片.
 
 
 
 writeForm.addEventListener('submit', async (event) => {
-    event.preventDefault()
+    event.preventDefault();
 
-    if (isBusy || hasSent) return
+    if (isBusy) return;
 
     const name = nameInput.value.trim()
     const message = messageInput.value.trim()
@@ -91,12 +96,14 @@ writeForm.addEventListener('submit', async (event) => {
 
         if (error) throw error
 
-        hasSent = true
-        localStorage.setItem('christmas_sent', 'true')
+        hasSent = true;
+localStorage.setItem('christmas_sent', 'true');
 
-        writeDialog.close()
-        writeForm.reset()
-        updateScene()
+writeDialog.close();
+writeForm.reset();
+updateScene();
+
+alert('你的聖誕卡片已成功送出！');
 
         // 卡片從桌面飛向聖誕樹
 

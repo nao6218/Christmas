@@ -196,6 +196,7 @@ header p {
     color: #d1c2b8;
     padding: 8px 18px;
     border-radius: 10px;
+    text-shadow:2px 2px 4px rgba(0, 0, 0, 0.5);
 
     font-family: inherit;
     font-size: 16px;
